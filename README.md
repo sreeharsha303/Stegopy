@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # StegoPy
 
 Python remake of **StegoHub** — secure multimedia steganography with AES-GCM encryption and SHA-256 integrity checks.
@@ -56,3 +57,7 @@ uploads/               # local file storage (gitignored)
 - Prefer **PNG** for LSB (lossless). JPEG recompression can destroy LSB payloads.
 - Audio encode/decode expects **16-bit PCM WAV** input/output.
 - Guest users can encode/decode; history requires sign-in.
+=======
+# Stegopy
+Secure Image and Audio Steganography using Python, FastAPI and AES-GCM encryption.
+>>>>>>> 9d8a2f2b0daf6b04832591cf36cba665ef10230b
