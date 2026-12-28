@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}StegoPy — History{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>History</h1>
+  {% if not user %}
+    <p>Sign in to view saved encodes. <a href="/auth">Go to sign in</a> · or <a href="/workspace">try the workspace</a>.</p>
+  {% else %}
+    <p>Signed in as <strong>{{ user.email }}</strong>. New encodes from the workspace appear here.</p>
+  {% endif %}
+</header>
+
+{% if user %}
+<div id="history-list" class="history-list">
+  <p class="hint">Loading…</p>
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if user %}
+<script>
+  document.addEventListener('DOMContentLoaded', () => StegoPy.loadHistory());
+</script>
+{% endif %}
+{% endblock %}

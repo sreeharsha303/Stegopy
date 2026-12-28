@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}StegoPy{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="site-header is-solid">
+    <a class="brand" href="/">Stego<em>Py</em></a>
+    <nav>
+      <a href="/workspace" class="{% if active == 'workspace' %}active{% endif %}">Workspace</a>
+      <a href="/profile" class="{% if active == 'profile' %}active{% endif %}">History</a>
+      {% if user %}
+        <span class="user-chip">{{ user.username or user.email }}</span>
+        <button type="button" class="btn ghost small" id="logout-btn">Sign out</button>
+      {% else %}
+        <a class="btn accent small" href="/auth">Sign in</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="{% block main_class %}container{% endblock %}">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <p>Hide in plain sight · AES-GCM · LSB / DCT · Audio · SHA-256</p>
+  </footer>
+  <script src="/static/js/app.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}StegoPy — Workspace{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>Workspace</h1>
+  <p>Encode or decode directly. Sign in anytime if you want results saved to History.</p>
+</header>
+
+<section id="workspace" class="workspace">
+  <div class="tabs" role="tablist">
+    <button class="tab {% if tab != 'decode' %}active{% endif %}" data-tab="encode" type="button">Encode</button>
+    <button class="tab {% if tab == 'decode' %}active{% endif %}" data-tab="decode" type="button">Decode</button>
+  </div>
+
+  <div class="panel {% if tab != 'decode' %}active{% endif %}" id="panel-encode">
+    <form id="encode-form" class="stego-form">
+      <div class="field-row">
+        <label>Carrier
+          <select name="file_format" id="encode-format">
+            <option value="image">Image</option>
+            <option value="audio">Audio (WAV)</option>
+          </select>
+        </label>
+        <label>Algorithm
+          <select name="algorithm" id="encode-algo">
+            <option value="lsb">LSB</option>
+            <option value="dct">DCT</option>
+          </select>
+        </label>
+      </div>
+
+      <label>Cover file
+        <input type="file" name="file" id="encode-file" accept="image/*" required />
+      </label>
+
+      <label>Secret message
+        <textarea name="message" id="encode-message" rows="4" placeholder="Type the message to hide…" required></textarea>
+      </label>
+
+      <div class="capacity">
+        <div class="capacity-meta">
+          <span>Capacity</span>
+          <span id="capacity-label">—</span>
+        </div>
+        <div class="bar"><div id="capacity-fill"></div></div>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="encode-encrypt" />
+        Encrypt with password (AES-GCM)
+      </label>
+      <label id="encode-password-wrap" class="hidden">Password
+        <input type="password" id="encode-password" autocomplete="new-password" />
+      </label>
+
+      {% if not user %}
+      <p class="hint">Guest mode: files download locally. <a href="/auth">Sign in</a> to save history.</p>
+      {% endif %}
+
+      <button class="btn accent" type="submit">Encode &amp; download</button>
+      <p class="hint" id="encode-status"></p>
+      <div id="encode-result" class="result hidden"></div>
+    </form>
+  </div>
+
+  <div class="panel {% if tab == 'decode' %}active{% endif %}" id="panel-decode">
+    <form id="decode-form" class="stego-form">
+      <div class="field-row">
+        <label>Carrier
+          <select name="file_format" id="decode-format">
+            <option value="image">Image</option>
+            <option value="audio">Audio (WAV)</option>
+          </select>
+        </label>
+        <label>Algorithm
+          <select name="algorithm" id="decode-algo">
+            <option value="">Auto-detect</option>
+            <option value="lsb">LSB</option>
+            <option value="dct">DCT</option>
+          </select>
+        </label>
+      </div>
+
+      <label>Encoded file
+        <input type="file" name="file" id="decode-file" accept="image/*" required />
+      </label>
+
+      <label class="check">
+        <input type="checkbox" id="decode-encrypted" />
+        Message is password-encrypted
+      </label>
+      <label id="decode-password-wrap" class="hidden">Password
+        <input type="password" id="decode-password" autocomplete="current-password" />
+      </label>
+
+      <button class="btn accent" type="submit">Extract message</button>
+      <p class="hint" id="decode-status"></p>
+      <div id="decode-result" class="result hidden"></div>
+    </form>
+  </div>
+</section>
+{% endblock %}

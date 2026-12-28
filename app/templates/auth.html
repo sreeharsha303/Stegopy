@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}StegoPy — Sign in{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-card">
+    <h1>Sign in</h1>
+    <p class="hint">Save encodes to History and re-download stego files anytime.</p>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-auth-tab="login" type="button">Sign in</button>
+      <button class="tab" data-auth-tab="register" type="button">Register</button>
+    </div>
+
+    <form id="login-form" class="stego-form">
+      <label>Email <input type="email" name="email" required /></label>
+      <label>Password <input type="password" name="password" required minlength="6" /></label>
+      <button class="btn accent" type="submit">Sign in</button>
+      <p class="hint" id="login-status"></p>
+      <p class="hint">Or <a href="/workspace">continue as guest</a> and encode without saving.</p>
+    </form>
+
+    <form id="register-form" class="stego-form hidden">
+      <label>Username <input type="text" name="username" /></label>
+      <label>Email <input type="email" name="email" required /></label>
+      <label>Password <input type="password" name="password" required minlength="6" /></label>
+      <button class="btn accent" type="submit">Create account</button>
+      <p class="hint" id="register-status"></p>
+    </form>
+  </div>
+</section>
+{% endblock %}

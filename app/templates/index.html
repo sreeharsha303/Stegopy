@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}StegoPy — Hide messages in plain sight{% endblock %}
+{% block main_class %}page-landing{% endblock %}
+{% block content %}
+<section class="landing-hero" aria-label="StegoPy">
+  <div class="hero-copy">
+    <h1 class="hero-brand">Stego<em>Py</em></h1>
+    <p class="hero-line">Hide secret text inside everyday images and audio — encrypted, integrity-checked, ready to share.</p>
+    <div class="cta-row">
+      <a class="btn accent" href="/workspace">Try encode &amp; decode</a>
+      <a class="btn ghost" href="/auth">{% if user %}Open account{% else %}Sign in for history{% endif %}</a>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="signal">
+      <svg viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg" role="img">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1c2a30"/>
+            <stop offset="55%" stop-color="#0d5c63"/>
+            <stop offset="100%" stop-color="#0b7f8a"/>
+          </linearGradient>
+          <pattern id="bits" width="16" height="16" patternUnits="userSpaceOnUse">
+            <rect width="16" height="16" fill="transparent"/>
+            <circle cx="3" cy="4" r="1.2" fill="#e8f7f6" fill-opacity="0.35"/>
+            <circle cx="11" cy="12" r="1.2" fill="#e8f7f6" fill-opacity="0.2"/>
+          </pattern>
+        </defs>
+        <rect width="640" height="480" fill="url(#g1)"/>
+        <rect width="640" height="480" fill="url(#bits)"/>
+        <g fill="none" stroke="#e8f7f6" stroke-opacity="0.45" stroke-width="1.5">
+          <path d="M40 320 C120 220, 200 400, 280 280 S440 180, 600 260">
+            <animate attributeName="d" dur="8s" repeatCount="indefinite"
+              values="M40 320 C120 220, 200 400, 280 280 S440 180, 600 260;
+                      M40 300 C140 260, 210 340, 300 250 S460 220, 600 300;
+                      M40 320 C120 220, 200 400, 280 280 S440 180, 600 260"/>
+          </path>
+          <path d="M40 360 C160 300, 220 420, 320 340 S480 280, 600 340" stroke-opacity="0.25"/>
+        </g>
+        <g transform="translate(170 110)">
+          <rect x="0" y="0" width="220" height="160" rx="10" fill="#f7f4ed" fill-opacity="0.92"/>
+          <rect x="18" y="22" width="184" height="90" rx="4" fill="#0b7f8a" fill-opacity="0.18"/>
+          <rect x="18" y="126" width="110" height="10" rx="3" fill="#14181c" fill-opacity="0.35"/>
+          <rect x="18" y="142" width="70" height="8" rx="3" fill="#14181c" fill-opacity="0.18"/>
+          <g font-family="Georgia, serif" fill="#0b7f8a">
+            <text x="28" y="78" font-size="28" font-style="italic">hidden</text>
+          </g>
+        </g>
+        <g transform="translate(300 210)">
+          <rect x="0" y="0" width="200" height="140" rx="10" fill="#14181c" fill-opacity="0.55"/>
+          <path d="M28 78 Q60 40 92 78 T156 78" fill="none" stroke="#7fe0e6" stroke-width="3"/>
+          <circle cx="48" cy="100" r="3" fill="#7fe0e6"/>
+          <circle cx="78" cy="108" r="3" fill="#7fe0e6" fill-opacity="0.6"/>
+          <circle cx="118" cy="96" r="3" fill="#7fe0e6" fill-opacity="0.85"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="landing-actions" aria-label="Get started">
+  <h2>Start in three ways</h2>
+  <p>Jump straight into the tools, or sign in when you want saved encodes and download history.</p>
+  <div class="action-grid">
+    <a class="action-link" href="/workspace?tab=encode">
+      <span class="mark">01</span>
+      <strong>Encode</strong>
+      <span>Embed a message in an image or WAV file — optionally with AES-GCM.</span>
+    </a>
+    <a class="action-link" href="/workspace?tab=decode">
+      <span class="mark">02</span>
+      <strong>Decode</strong>
+      <span>Extract and decrypt hidden text from a stego file you already have.</span>
+    </a>
+    <a class="action-link" href="/auth">
+      <span class="mark">03</span>
+      <strong>Sign in</strong>
+      <span>Create an account to keep encode history and re-download later.</span>
+    </a>
+  </div>
+</section>
+{% endblock %}
